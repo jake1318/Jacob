@@ -1,0 +1,161 @@
+@import '../variables';
+@import '../mixins';
+
+.contact-section {
+  .contact-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .contact-intro {
+    text-align: center;
+    margin-bottom: $spacing-xl;
+    
+    p {
+      font-size: 1.125rem;
+      color: $text-secondary;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+}
+
+.contact-form {
+  @include glass-effect(15px, 0.6);
+  padding: $spacing-xl;
+  border-radius: $radius-lg;
+  border: 1px solid rgba($neon-cyan, 0.2);
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, $neon-blue, $neon-cyan, $neon-green);
+    border-radius: $radius-lg $radius-lg 0 0;
+  }
+  
+  .form-group {
+    margin-bottom: $spacing-lg;
+    
+    label {
+      display: block;
+      font-weight: 600;
+      color: $text-primary;
+      margin-bottom: $spacing-xs;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      background: rgba($bg-elevated, 0.7);
+      border: 2px solid $border-default;
+      border-radius: $radius-md;
+      color: $text-primary;
+      font-family: $font-primary;
+      font-size: 1rem;
+      transition: all $transition-base;
+      
+      &:focus {
+        outline: none;
+        border-color: $neon-cyan;
+        @include neon-glow($neon-cyan, 0.6);
+        background: rgba($bg-elevated, 0.9);
+      }
+      
+      &::placeholder {
+        color: $text-muted;
+      }
+    }
+    
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    .error-message {
+      color: #ff4444;
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+  }
+  
+  .form-submit {
+    width: 100%;
+    padding: 1rem 2rem;
+    @include futuristic-button($neon-cyan);
+    border-radius: $radius-md;
+    font-size: 1rem;
+    font-weight: 700;
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      
+      &:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+  }
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-md;
+  margin-top: $spacing-xl;
+  
+  @include respond-to('md') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .info-card {
+    @include glass-effect(10px, 0.5);
+    padding: $spacing-md;
+    border-radius: $radius-md;
+    border: 1px solid $border-default;
+    text-align: center;
+    transition: all $transition-base;
+    
+    &:hover {
+      border-color: rgba($neon-cyan, 0.3);
+      @include neon-glow($neon-cyan, 0.5);
+      
+      .info-icon {
+        color: $neon-cyan;
+        transform: scale(1.1);
+      }
+    }
+    
+    .info-icon {
+      font-size: 2rem;
+      color: $text-primary;
+      margin-bottom: $spacing-sm;
+      transition: all $transition-base;
+    }
+    
+    .info-label {
+      font-size: 0.875rem;
+      color: $text-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    
+    .info-value {
+      color: $text-primary;
+      font-weight: 600;
+    }
+  }
+}

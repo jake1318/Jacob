@@ -1,0 +1,261 @@
+@import './variables';
+
+// Helper function to create rgba from RGB triplet
+// Usage: Use with *-rgb variables, e.g. @include neon-glow(var(--neon-blue-rgb))
+@function create-rgba($rgb-triplet, $alpha) {
+  @return rgba(#{$rgb-triplet}, $alpha);
+}
+
+// Neon Glow Effect - accepts RGB triplet as CSS custom property
+@mixin neon-glow($color-rgb, $intensity: 1) {
+  box-shadow: 0 0 (10px * $intensity) create-rgba($color-rgb, 0.4),
+              0 0 (20px * $intensity) create-rgba($color-rgb, 0.3),
+              0 0 (30px * $intensity) create-rgba($color-rgb, 0.2);
+}
+
+// Neon Text Glow - accepts RGB triplet with subtle effect for readability
+@mixin neon-text($color) {
+  color: $color;
+  text-shadow: 0 0 5px rgba($color, 0.3),
+               0 0 10px rgba($color, 0.2);
+}
+
+// Neon Border - accepts RGB triplet
+@mixin neon-border($color, $width: 2px) {
+  border: $width solid $color;
+  box-shadow: 0 0 10px $color,
+              inset 0 0 10px $color;
+}
+
+// Animated Neon Border
+@mixin animated-neon-border($color) {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, 
+      transparent, 
+      $color, 
+      transparent
+    );
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity $transition-base;
+    animation: borderRotate 3s linear infinite;
+  }
+  
+  &:hover::before {
+    opacity: 0.5;
+  }
+}
+
+@keyframes borderRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Glass Morphism Effect
+@mixin glass-effect($blur: 10px, $opacity: 0.7) {
+  background: $glass-bg;
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid $glass-border;
+}
+
+// Gradient Background - accepts RGB triplets
+@mixin neon-gradient($color-rgb1, $color-rgb2, $angle: 135deg) {
+  background: linear-gradient($angle, 
+    create-rgba($color-rgb1, 0.2), 
+    create-rgba($color-rgb2, 0.2)
+  );
+}
+
+// Animated Gradient
+@mixin animated-gradient($colors...) {
+  background: linear-gradient(135deg, $colors...);
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+// Hover Lift Effect
+@mixin hover-lift {
+  transition: transform $transition-base, box-shadow $transition-base;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+// Pulse Animation - accepts RGB triplet
+@mixin pulse-glow($color-rgb) {
+  animation: pulse 2s ease-in-out infinite;
+  
+  @keyframes pulse {
+    0%, 100% {
+      box-shadow: 0 0 10px create-rgba($color-rgb, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 20px create-rgba($color-rgb, 0.8), 0 0 30px create-rgba($color-rgb, 0.5);
+    }
+  }
+}
+
+// Scan Line Effect
+@mixin scan-lines {
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.1) 0px,
+      transparent 2px,
+      transparent 4px
+    );
+    pointer-events: none;
+  }
+}
+
+// Responsive Breakpoints
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (min-width: $breakpoint-sm) { @content; }
+  }
+  @else if $breakpoint == 'md' {
+    @media (min-width: $breakpoint-md) { @content; }
+  }
+  @else if $breakpoint == 'lg' {
+    @media (min-width: $breakpoint-lg) { @content; }
+  }
+  @else if $breakpoint == 'xl' {
+    @media (min-width: $breakpoint-xl) { @content; }
+  }
+}
+
+// Futuristic Button
+@mixin futuristic-button($color) {
+  position: relative;
+  padding: 0.75rem 2rem;
+  background: transparent;
+  border: 2px solid $color;
+  color: $color;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all $transition-base;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: $color;
+    transform: translateX(-100%);
+    transition: transform $transition-base;
+    z-index: -1;
+  }
+  
+  &:hover {
+    color: $bg-primary;
+    box-shadow: 0 0 20px $color;
+    
+    &::before {
+      transform: translateX(0);
+    }
+  }
+}
+
+// Grid Pattern Background
+@mixin grid-pattern($size: 30px, $color: rgba(0, 217, 255, 0.1)) {
+  background-image: 
+    linear-gradient(0deg, $color 1px, transparent 1px),
+    linear-gradient(90deg, $color 1px, transparent 1px);
+  background-size: $size $size;
+}
+
+// Holographic Effect
+@mixin holographic {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--neon-blue-rgb), 0.2),
+    rgba(var(--neon-magenta-rgb), 0.2),
+    rgba(var(--neon-green-rgb), 0.2),
+    rgba(var(--neon-cyan-rgb), 0.2)
+  );
+  background-size: 300% 300%;
+  animation: holographicShift 10s ease infinite;
+  
+  @keyframes holographicShift {
+    0%, 100% { background-position: 0% 50%; }
+    25% { background-position: 50% 0%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 100%; }
+  }
+}
+
+// Halloween Spooky Effects
+@mixin spooky-flicker {
+  animation: spookyFlicker 4s ease-in-out infinite;
+  
+  @keyframes spookyFlicker {
+    0%, 100% { opacity: 1; }
+    45% { opacity: 1; }
+    47% { opacity: 0.92; }
+    48% { opacity: 1; }
+    49% { opacity: 0.88; }
+    50% { opacity: 1; }
+  }
+}
+
+@mixin eerie-float($distance: 10px, $duration: 3s) {
+  animation: eerieFloat $duration ease-in-out infinite;
+  
+  @keyframes eerieFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-$distance); }
+  }
+}
+
+@mixin haunted-sway($angle: 5deg, $duration: 4s) {
+  animation: hauntedSway $duration ease-in-out infinite;
+  
+  @keyframes hauntedSway {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate($angle); }
+    75% { transform: rotate(-$angle); }
+  }
+}
+
+@mixin fog-overlay {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      var(--fog) 0%,
+      transparent 30%,
+      transparent 70%,
+      var(--fog) 100%
+    );
+    pointer-events: none;
+    animation: fogDrift 20s ease-in-out infinite;
+    z-index: 1;
+  }
+  
+  @keyframes fogDrift {
+    0%, 100% { opacity: 0.6; transform: translateX(0); }
+    50% { opacity: 0.8; transform: translateX(20px); }
+  }
+}

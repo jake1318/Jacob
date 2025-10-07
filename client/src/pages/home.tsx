@@ -1,0 +1,31 @@
+import Navigation from "@/components/navigation";
+import HeroSection from "@/components/hero-section";
+import AboutSection from "@/components/about-section";
+import ProjectsSection from "@/components/projects-section";
+import SkillsSection from "@/components/skills-section";
+import ContactSection from "@/components/contact-section";
+import Footer from "@/components/footer";
+import HalloweenDecorations from "@/components/halloween-decorations";
+import { usePageViewTracking, useSectionTracking } from "@/hooks/use-analytics";
+
+export default function Home() {
+  usePageViewTracking();
+  useSectionTracking('hero');
+  useSectionTracking('about');
+  useSectionTracking('projects');
+  useSectionTracking('skills');
+  useSectionTracking('contact');
+
+  return (
+    <div className="min-h-screen bg-background text-foreground antialiased">
+      <HalloweenDecorations />
+      <Navigation />
+      <HeroSection />
+      <AboutSection />
+      <ProjectsSection />
+      <SkillsSection />
+      <ContactSection />
+      <Footer />
+    </div>
+  );
+}

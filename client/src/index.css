@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(216, 28%, 7%);
+  --foreground: hsl(213, 31%, 91%);
+  --card: hsl(216, 28%, 11%);
+  --card-foreground: hsl(213, 31%, 91%);
+  --popover: hsl(216, 28%, 11%);
+  --popover-foreground: hsl(213, 31%, 91%);
+  --primary: hsl(210, 65%, 45%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(216, 28%, 16%);
+  --secondary-foreground: hsl(213, 31%, 91%);
+  --muted: hsl(216, 28%, 16%);
+  --muted-foreground: hsl(213, 20%, 55%);
+  --accent: hsl(210, 65%, 50%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 70%, 50%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(216, 28%, 18%);
+  --input: hsl(216, 28%, 18%);
+  --ring: hsl(210, 65%, 45%);
+  --chart-1: hsl(210, 70%, 50%);
+  --chart-2: hsl(160, 60%, 45%);
+  --chart-3: hsl(42, 80%, 55%);
+  --chart-4: hsl(147, 65%, 42%);
+  --chart-5: hsl(340, 65%, 52%);
+  --sidebar: hsl(216, 28%, 11%);
+  --sidebar-foreground: hsl(213, 31%, 91%);
+  --sidebar-primary: hsl(210, 65%, 45%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(210, 65%, 50%);
+  --sidebar-accent-foreground: hsl(0, 0%, 100%);
+  --sidebar-border: hsl(216, 28%, 18%);
+  --sidebar-ring: hsl(210, 65%, 45%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 0.5rem;
+  --shadow-2xs: 0px 1px 2px 0px hsl(0, 0%, 0%, 0.05);
+  --shadow-xs: 0px 1px 2px 0px hsl(0, 0%, 0%, 0.1);
+  --shadow-sm: 0px 2px 4px -1px hsl(0, 0%, 0%, 0.1), 0px 1px 2px -1px hsl(0, 0%, 0%, 0.06);
+  --shadow: 0px 4px 6px -1px hsl(0, 0%, 0%, 0.1), 0px 2px 4px -1px hsl(0, 0%, 0%, 0.06);
+  --shadow-md: 0px 6px 12px -2px hsl(0, 0%, 0%, 0.12), 0px 3px 7px -3px hsl(0, 0%, 0%, 0.1);
+  --shadow-lg: 0px 10px 20px -5px hsl(0, 0%, 0%, 0.15), 0px 6px 12px -2px hsl(0, 0%, 0%, 0.1);
+  --shadow-xl: 0px 20px 30px -10px hsl(0, 0%, 0%, 0.2), 0px 10px 20px -5px hsl(0, 0%, 0%, 0.1);
+  --shadow-2xl: 0px 25px 50px -12px hsl(0, 0%, 0%, 0.25);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(216, 28%, 7%);
+  --foreground: hsl(213, 31%, 91%);
+  --card: hsl(216, 28%, 11%);
+  --card-foreground: hsl(213, 31%, 91%);
+  --popover: hsl(216, 28%, 11%);
+  --popover-foreground: hsl(213, 31%, 91%);
+  --primary: hsl(210, 65%, 45%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(216, 28%, 16%);
+  --secondary-foreground: hsl(213, 31%, 91%);
+  --muted: hsl(216, 28%, 16%);
+  --muted-foreground: hsl(213, 20%, 55%);
+  --accent: hsl(210, 65%, 50%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 70%, 50%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(216, 28%, 18%);
+  --input: hsl(216, 28%, 18%);
+  --ring: hsl(210, 65%, 45%);
+  --chart-1: hsl(210, 70%, 50%);
+  --chart-2: hsl(160, 60%, 45%);
+  --chart-3: hsl(42, 80%, 55%);
+  --chart-4: hsl(147, 65%, 42%);
+  --chart-5: hsl(340, 65%, 52%);
+  --sidebar: hsl(216, 28%, 11%);
+  --sidebar-foreground: hsl(213, 31%, 91%);
+  --sidebar-primary: hsl(210, 65%, 45%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(210, 65%, 50%);
+  --sidebar-accent-foreground: hsl(0, 0%, 100%);
+  --sidebar-border: hsl(216, 28%, 18%);
+  --sidebar-ring: hsl(210, 65%, 45%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 0.5rem;
+  --shadow-2xs: 0px 1px 2px 0px hsl(0, 0%, 0%, 0.05);
+  --shadow-xs: 0px 1px 2px 0px hsl(0, 0%, 0%, 0.1);
+  --shadow-sm: 0px 2px 4px -1px hsl(0, 0%, 0%, 0.1), 0px 1px 2px -1px hsl(0, 0%, 0%, 0.06);
+  --shadow: 0px 4px 6px -1px hsl(0, 0%, 0%, 0.1), 0px 2px 4px -1px hsl(0, 0%, 0%, 0.06);
+  --shadow-md: 0px 6px 12px -2px hsl(0, 0%, 0%, 0.12), 0px 3px 7px -3px hsl(0, 0%, 0%, 0.1);
+  --shadow-lg: 0px 10px 20px -5px hsl(0, 0%, 0%, 0.15), 0px 6px 12px -2px hsl(0, 0%, 0%, 0.1);
+  --shadow-xl: 0px 20px 30px -10px hsl(0, 0%, 0%, 0.2), 0px 10px 20px -5px hsl(0, 0%, 0%, 0.1);
+  --shadow-2xl: 0px 25px 50px -12px hsl(0, 0%, 0%, 0.25);
+}
+
+* {
+  scroll-margin-top: 80px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-effect {
+    background: rgba(16, 22, 35, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(210, 65%, 55%), hsl(210, 70%, 65%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gradient-border {
+    position: relative;
+    background: hsl(216, 28%, 11%);
+  }
+  
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, hsl(210, 60%, 50%), hsl(210, 70%, 60%));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+  
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    0% { transform: translateY(30px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+}

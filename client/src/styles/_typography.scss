@@ -1,0 +1,82 @@
+@import './variables';
+@import './mixins';
+
+// Load futuristic fonts
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  margin-bottom: $spacing-md;
+  
+  &.neon {
+    @include neon-text($neon-cyan);
+  }
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: $spacing-md;
+  
+  &.neon {
+    @include neon-text($neon-blue);
+  }
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  margin-bottom: $spacing-sm;
+  
+  &.neon {
+    @include neon-text($neon-green);
+  }
+}
+
+h4 {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  margin-bottom: $spacing-sm;
+}
+
+p {
+  margin-bottom: $spacing-sm;
+  color: $text-secondary;
+  line-height: 1.8;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, $neon-blue, $neon-magenta, $neon-green);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: gradientShift 3s linear infinite;
+}
+
+.text-glow-blue {
+  @include neon-text($neon-blue);
+}
+
+.text-glow-green {
+  @include neon-text($neon-green);
+}
+
+.text-glow-magenta {
+  @include neon-text($neon-magenta);
+}
+
+.text-mono {
+  font-family: $font-mono;
+  font-size: 0.9em;
+  letter-spacing: 0.05em;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: $neon-cyan;
+}

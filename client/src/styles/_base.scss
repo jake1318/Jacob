@@ -1,0 +1,123 @@
+@import './variables';
+@import './mixins';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-primary;
+  background-color: $bg-primary;
+  color: $text-primary;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  
+  // Animated grid background
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    @include grid-pattern(40px, rgba(var(--neon-blue-rgb), 0.05));
+    z-index: -1;
+    opacity: 0.5;
+  }
+  
+  // Ambient glow effect
+  &::after {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(var(--neon-blue-rgb), 0.03) 0%,
+      transparent 50%
+    );
+    z-index: -1;
+    animation: ambientGlow 20s ease-in-out infinite;
+  }
+}
+
+@keyframes ambientGlow {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+  33% {
+    transform: translate(10%, -10%) scale(1.1);
+    opacity: 0.5;
+  }
+  66% {
+    transform: translate(-10%, 10%) scale(0.9);
+    opacity: 0.4;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-heading;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+a {
+  color: $neon-cyan;
+  text-decoration: none;
+  transition: color $transition-fast;
+  
+  &:hover {
+    color: $neon-blue;
+  }
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Selection styling
+::selection {
+  background: rgba(var(--neon-blue-rgb), 0.3);
+  color: $text-primary;
+}
+
+// Scrollbar styling
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: $bg-secondary;
+  border-left: 1px solid $border-default;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, $neon-blue, $neon-magenta);
+  border-radius: 6px;
+  border: 2px solid $bg-secondary;
+  
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+// Focus styles
+:focus-visible {
+  outline: 2px solid $neon-cyan;
+  outline-offset: 2px;
+}

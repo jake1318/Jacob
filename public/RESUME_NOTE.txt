@@ -1,0 +1,10 @@
+IMPORTANT: Replace resume.pdf with your actual PDF resume
+
+To add your resume:
+1. Create or export your resume as a PDF file
+2. Name it "resume.pdf"
+3. Place it in the public/ directory (replacing any existing file)
+4. The "Download Resume" button on the homepage will automatically download your PDF
+
+The button is located in the hero section and uses the download attribute to
+trigger the download as "Jacob_McFarland_Resume.pdf"

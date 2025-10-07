@@ -1,0 +1,148 @@
+@import '../variables';
+@import '../mixins';
+
+.footer {
+  @include glass-effect(15px, 0.8);
+  border-top: 1px solid rgba($neon-cyan, 0.2);
+  padding: $spacing-xl 0 $spacing-lg;
+  margin-top: $spacing-2xl;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $neon-cyan, transparent);
+    box-shadow: 0 0 10px $neon-cyan;
+  }
+  
+  .footer-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+    margin-bottom: $spacing-lg;
+    
+    @include respond-to('md') {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+  
+  .footer-brand {
+    .brand-logo {
+      font-family: $font-heading;
+      font-size: 1.75rem;
+      font-weight: 800;
+      @include neon-text($neon-cyan);
+      margin-bottom: $spacing-sm;
+      display: inline-block;
+    }
+    
+    .brand-tagline {
+      color: $text-secondary;
+      line-height: 1.7;
+      margin-bottom: $spacing-md;
+    }
+    
+    .brand-social {
+      display: flex;
+      gap: $spacing-md;
+      
+      a {
+        color: $text-secondary;
+        font-size: 1.5rem;
+        transition: all $transition-fast;
+        
+        &:hover {
+          color: $neon-cyan;
+          filter: drop-shadow(0 0 10px $neon-cyan);
+          transform: translateY(-3px);
+        }
+      }
+    }
+  }
+  
+  .footer-links {
+    .footer-title {
+      font-weight: 700;
+      color: $text-primary;
+      margin-bottom: $spacing-md;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    ul {
+      list-style: none;
+      
+      li {
+        margin-bottom: $spacing-sm;
+        
+        a, button {
+          color: $text-secondary;
+          transition: all $transition-fast;
+          display: inline-block;
+          position: relative;
+          background: none;
+          border: none;
+          padding: 0;
+          font-family: inherit;
+          font-size: inherit;
+          text-align: left;
+          cursor: pointer;
+          
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: $neon-cyan;
+            box-shadow: 0 0 5px $neon-cyan;
+            transition: width $transition-base;
+          }
+          
+          &:hover {
+            color: $neon-cyan;
+            transform: translateX(5px);
+            
+            &::after {
+              width: 100%;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .footer-bottom {
+    padding-top: $spacing-lg;
+    border-top: 1px solid $border-default;
+    text-align: center;
+    color: $text-muted;
+    font-size: 0.9rem;
+    
+    .footer-copyright {
+      margin-bottom: $spacing-xs;
+      
+      .year {
+        color: $neon-cyan;
+        font-weight: 600;
+      }
+    }
+    
+    .footer-credit {
+      a {
+        color: $neon-magenta;
+        font-weight: 600;
+        
+        &:hover {
+          @include neon-text($neon-magenta);
+        }
+      }
+    }
+  }
+}

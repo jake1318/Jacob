@@ -1,0 +1,465 @@
+@import '../variables';
+@import '../mixins';
+
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: $spacing-xl $spacing-md;
+  padding-top: 100px; // Account for fixed navbar height
+  
+  // Animated background particles
+  &::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba($neon-blue, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba($neon-magenta, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 20%, rgba($neon-green, 0.05) 0%, transparent 50%);
+    animation: particleFloat 20s ease-in-out infinite;
+    z-index: -1;
+  }
+  
+  // Halloween decorations: Glowing Pumpkins
+  :root[data-theme="halloween"] &::after {
+    content: '🎃';
+    position: absolute;
+    font-size: 8rem;
+    bottom: 10%;
+    left: 5%;
+    opacity: 0.5;
+    transform: rotate(-15deg);
+    z-index: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 30px rgba(255, 140, 0, 0.9)) 
+            drop-shadow(0 0 60px rgba(255, 140, 0, 0.5));
+    animation: pumpkinFloat 6s ease-in-out infinite, pumpkinGlow 3s ease-in-out infinite;
+    
+    @include respond-to('md') {
+      font-size: 12rem;
+      opacity: 0.6;
+    }
+  }
+  
+  @keyframes particleFloat {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    33% {
+      transform: translate(30px, -30px) rotate(120deg);
+    }
+    66% {
+      transform: translate(-20px, 20px) rotate(240deg);
+    }
+  }
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-xl;
+  align-items: center;
+  max-width: 1200px;
+  
+  @include respond-to('lg') {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.hero-text {
+  z-index: 2;
+  
+  .hero-label {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: $neon-cyan;
+    margin-bottom: $spacing-md;
+    padding: 0.5rem 1.5rem;
+    border: 2px solid rgba($neon-cyan, 0.3);
+    border-radius: $radius-xl;
+    @include glass-effect(5px, 0.5);
+    animation: fadeInUp 0.8s ease;
+  }
+  
+  .hero-title {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: $spacing-md;
+    animation: fadeInUp 0.8s ease 0.2s both;
+    
+    .name {
+      display: block;
+      color: $neon-cyan;
+      
+      // Dark mode: neon glow effect
+      :root[data-theme="dark"] & {
+        @include neon-text($neon-cyan);
+      }
+      
+      // Light mode: Sunset Natural gradient
+      :root[data-theme="light"] & {
+        background: linear-gradient(135deg, #E89B7A 0%, #8FB4C8 50%, #A8B89D 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: none;
+      }
+      
+      // Halloween mode: Spooky orange-purple gradient with glow
+      :root[data-theme="halloween"] & {
+        background: linear-gradient(135deg, #FF8C00 0%, #8B00FF 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 20px rgba(255, 140, 0, 0.6));
+      }
+    }
+    
+    .name-accent {
+      display: block;
+      color: $neon-blue;
+      
+      // Dark mode: neon glow effect
+      :root[data-theme="dark"] & {
+        @include neon-text($neon-blue);
+      }
+      
+      // Light mode: solid color, no glow
+      :root[data-theme="light"] & {
+        color: $text-primary;
+        text-shadow: none;
+      }
+      
+      // Halloween mode: Toxic green glow
+      :root[data-theme="halloween"] & {
+        color: #39FF14;
+        text-shadow: 0 0 20px rgba(57, 255, 20, 0.8), 0 0 40px rgba(57, 255, 20, 0.5);
+      }
+    }
+  }
+  
+  .hero-description {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: $text-secondary;
+    line-height: 1.8;
+    margin-bottom: $spacing-xl;
+    max-width: 600px;
+    animation: fadeInUp 0.8s ease 0.4s both;
+    
+    .highlight {
+      color: $neon-green;
+      font-weight: 600;
+      position: relative;
+      
+      :root[data-theme="dark"] &:hover {
+        @include neon-text($neon-green);
+      }
+      
+      :root[data-theme="light"] & {
+        color: $neon-blue;
+        text-shadow: none;
+      }
+    }
+  }
+  
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+    animation: fadeInUp 0.8s ease 0.6s both;
+  }
+  
+  .hero-social {
+    display: flex;
+    gap: $spacing-lg;
+    margin-top: $spacing-xl;
+    animation: fadeInUp 0.8s ease 0.8s both;
+    
+    a {
+      color: $text-secondary;
+      font-size: 1.5rem;
+      transition: all $transition-fast;
+      
+      &:hover {
+        color: $neon-cyan;
+        transform: translateY(-3px);
+        
+        :root[data-theme="dark"] & {
+          filter: drop-shadow(0 0 10px $neon-cyan);
+        }
+      }
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-image {
+  position: relative;
+  z-index: 2;
+  animation: fadeInRight 1s ease 0.4s both;
+  
+  // Halloween decoration: Glowing pumpkin (moved to margin)
+  :root[data-theme="halloween"] &::before {
+    content: '🎃';
+    position: absolute;
+    font-size: 6rem;
+    top: 5%;
+    right: -6rem;
+    opacity: 0.5;
+    transform: rotate(25deg);
+    z-index: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 25px rgba(255, 140, 0, 0.8))
+            drop-shadow(0 0 50px rgba(255, 140, 0, 0.4));
+    animation: pumpkinFloat 5s ease-in-out infinite 1s, pumpkinGlow 3s ease-in-out infinite 0.5s;
+    
+    @include respond-to('md') {
+      font-size: 8rem;
+      right: -8rem;
+      opacity: 0.6;
+    }
+  }
+  
+  // Halloween decoration: Eerie floating ghost (moved to margin)
+  :root[data-theme="halloween"] &::after {
+    content: '👻';
+    position: absolute;
+    font-size: 3rem;
+    top: 50%;
+    right: -5rem;
+    opacity: 0.5;
+    z-index: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 20px rgba(157, 78, 221, 0.7))
+            drop-shadow(0 0 40px rgba(57, 255, 20, 0.3));
+    animation: ghostFloat 4s ease-in-out infinite, ghostFade 2s ease-in-out infinite;
+    
+    @include respond-to('md') {
+      font-size: 4rem;
+      right: -6rem;
+      opacity: 0.6;
+    }
+  }
+  
+  .image-container {
+    position: relative;
+    border-radius: $radius-xl;
+    overflow: hidden;
+    
+    // Dark mode: animated neon border
+    :root[data-theme="dark"] & {
+      @include animated-neon-border($neon-blue);
+      
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        background: linear-gradient(
+          135deg,
+          rgba($neon-blue, 0.4),
+          rgba($neon-magenta, 0.4),
+          rgba($neon-green, 0.4)
+        );
+        border-radius: inherit;
+        z-index: -1;
+        animation: borderGlow 3s ease-in-out infinite;
+      }
+    }
+    
+    // Light mode: Sunset Natural border
+    :root[data-theme="light"] & {
+      border: 3px solid transparent;
+      background: 
+        linear-gradient($bg-primary, $bg-primary) padding-box,
+        linear-gradient(135deg, #E89B7A, #8FB4C8, #A8B89D) border-box;
+      box-shadow: $shadow-lg;
+    }
+    
+    // Halloween mode: Spooky orange-purple border with glow
+    :root[data-theme="halloween"] & {
+      @include animated-neon-border(#FF8C00);
+      
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 140, 0, 0.5),
+          rgba(139, 0, 255, 0.5),
+          rgba(57, 255, 20, 0.3)
+        );
+        border-radius: inherit;
+        z-index: -1;
+        animation: borderGlow 3s ease-in-out infinite;
+      }
+    }
+    
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: $radius-xl;
+      position: relative;
+      z-index: 1;
+    }
+  }
+  
+  .status-badge {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    @include glass-effect(10px, 0.9);
+    padding: 0.75rem 1.5rem;
+    border-radius: $radius-lg;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    
+    // Dark mode: neon green with glow
+    :root[data-theme="dark"] & {
+      border: 2px solid rgba($neon-green, 0.4);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    // Light mode: Sunset Natural minimal
+    :root[data-theme="light"] & {
+      border: 2px solid rgba(168, 184, 157, 0.3);
+      background: rgba(255, 251, 247, 0.95);
+      box-shadow: $shadow-md;
+    }
+    
+    // Halloween mode: Spooky purple with orange glow
+    :root[data-theme="halloween"] & {
+      border: 2px solid rgba(255, 140, 0, 0.5);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: $neon-green;
+      
+      :root[data-theme="dark"] & {
+        box-shadow: 0 0 10px $neon-green;
+        animation: statusPulse 2s ease-in-out infinite;
+      }
+      
+      :root[data-theme="light"] & {
+        background: #A8B89D;
+        box-shadow: none;
+      }
+      
+      :root[data-theme="halloween"] & {
+        background: #FF8C00;
+        box-shadow: 0 0 10px #FF8C00;
+        animation: statusPulse 2s ease-in-out infinite;
+      }
+    }
+    
+    .status-text {
+      color: $neon-green;
+      font-weight: 600;
+      font-size: 0.9rem;
+      
+      :root[data-theme="light"] & {
+        color: #A8B89D;
+      }
+      
+      :root[data-theme="halloween"] & {
+        color: #FF8C00;
+      }
+    }
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes borderGlow {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px $neon-green;
+  }
+  50% {
+    box-shadow: 0 0 20px $neon-green, 0 0 30px $neon-green;
+  }
+}
+
+@keyframes pumpkinFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-15deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(-12deg);
+  }
+}
+
+@keyframes pumpkinGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 25px rgba(255, 140, 0, 0.8))
+            drop-shadow(0 0 50px rgba(255, 140, 0, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 35px rgba(255, 140, 0, 1))
+            drop-shadow(0 0 70px rgba(255, 140, 0, 0.6))
+            drop-shadow(0 0 100px rgba(255, 140, 0, 0.3));
+  }
+}
+
+@keyframes ghostFloat {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-15px) translateX(10px);
+  }
+}
+
+@keyframes ghostFade {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}

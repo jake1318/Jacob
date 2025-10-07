@@ -1,0 +1,249 @@
+@import './variables';
+@import './mixins';
+@import './components/halloween';
+
+// Card Component
+.card {
+  @include glass-effect(15px, 0.6);
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+  position: relative;
+  overflow: hidden;
+  transition: all $transition-base;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, $neon-blue, $neon-magenta, $neon-green);
+    opacity: 0.6;
+  }
+  
+  &:hover {
+    @include hover-lift;
+    @include neon-glow($neon-blue, 0.8);
+    border-color: rgba($neon-blue, 0.3);
+  }
+}
+
+// Button Components
+.btn {
+  @include futuristic-button($neon-cyan);
+  border-radius: $radius-sm;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  position: relative;
+  z-index: 1;
+  
+  &-primary {
+    @include futuristic-button($neon-blue);
+  }
+  
+  &-secondary {
+    @include futuristic-button($neon-green);
+  }
+  
+  &-accent {
+    @include futuristic-button($neon-magenta);
+  }
+  
+  &-glow {
+    @include pulse-glow($neon-cyan);
+  }
+}
+
+// Badge Component
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 1rem;
+  border-radius: $radius-xl;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid;
+  background: rgba($bg-elevated, 0.8);
+  backdrop-filter: blur(5px);
+  transition: all $transition-fast;
+  
+  &-blue {
+    color: $neon-blue;
+    border-color: rgba($neon-blue, 0.4);
+    
+    &:hover {
+      background: rgba($neon-blue, 0.1);
+      @include neon-glow($neon-blue, 0.5);
+    }
+  }
+  
+  &-green {
+    color: $neon-green;
+    border-color: rgba($neon-green, 0.4);
+    
+    &:hover {
+      background: rgba($neon-green, 0.1);
+      @include neon-glow($neon-green, 0.5);
+    }
+  }
+  
+  &-magenta {
+    color: $neon-magenta;
+    border-color: rgba($neon-magenta, 0.4);
+    
+    &:hover {
+      background: rgba($neon-magenta, 0.1);
+      @include neon-glow($neon-magenta, 0.5);
+    }
+  }
+}
+
+// Input Components
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba($bg-elevated, 0.6);
+  border: 2px solid $border-default;
+  border-radius: $radius-md;
+  color: $text-primary;
+  font-family: $font-primary;
+  font-size: 1rem;
+  transition: all $transition-base;
+  
+  &:focus {
+    outline: none;
+    border-color: $neon-cyan;
+    @include neon-glow($neon-cyan, 0.6);
+    background: rgba($bg-elevated, 0.8);
+  }
+  
+  &::placeholder {
+    color: $text-muted;
+  }
+}
+
+.textarea {
+  @extend .input;
+  min-height: 150px;
+  resize: vertical;
+}
+
+// Link with Neon Underline
+.link-neon {
+  position: relative;
+  color: $neon-cyan;
+  text-decoration: none;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: $neon-cyan;
+    box-shadow: 0 0 8px $neon-cyan;
+    transition: width $transition-base;
+  }
+  
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+// Icon Glow
+.icon-glow {
+  transition: all $transition-base;
+  
+  &-blue:hover {
+    color: $neon-blue;
+    filter: drop-shadow(0 0 8px $neon-blue);
+  }
+  
+  &-green:hover {
+    color: $neon-green;
+    filter: drop-shadow(0 0 8px $neon-green);
+  }
+  
+  &-magenta:hover {
+    color: $neon-magenta;
+    filter: drop-shadow(0 0 8px $neon-magenta);
+  }
+}
+
+// Divider
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    $neon-blue,
+    $neon-magenta,
+    transparent
+  );
+  margin: $spacing-lg 0;
+  box-shadow: $glow-blue;
+}
+
+// Skeleton Loader
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba($bg-elevated, 0.4),
+    rgba($neon-blue, 0.1),
+    rgba($bg-elevated, 0.4)
+  );
+  background-size: 200% 100%;
+  animation: skeletonLoading 1.5s ease-in-out infinite;
+  border-radius: $radius-md;
+  
+  @keyframes skeletonLoading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
+
+// Quote/Blockquote
+.quote {
+  @include glass-effect;
+  padding: $spacing-lg;
+  border-left: 4px solid $neon-cyan;
+  border-radius: $radius-md;
+  position: relative;
+  
+  &::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 4rem;
+    color: $neon-cyan;
+    opacity: 0.3;
+    font-family: $font-heading;
+  }
+}
+
+// Chip/Tag
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  background: rgba($neon-blue, 0.1);
+  border: 1px solid rgba($neon-blue, 0.3);
+  border-radius: $radius-xl;
+  color: $neon-blue;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all $transition-fast;
+  
+  &:hover {
+    background: rgba($neon-blue, 0.2);
+    @include neon-glow($neon-blue, 0.4);
+  }
+}

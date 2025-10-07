@@ -1,0 +1,529 @@
+@import '../variables';
+@import '../mixins';
+
+.navigation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-fixed;
+  background: rgba($bg-primary, 0.85);
+  backdrop-filter: blur(20px);
+  transition: all $transition-base;
+  
+  // Dark mode: neon border
+  :root[data-theme="dark"] & {
+    border-bottom: 1px solid rgba($neon-cyan, 0.3);
+    
+    &.scrolled {
+      background: rgba($bg-primary, 0.95);
+      border-bottom-color: rgba($neon-blue, 0.4);
+    }
+  }
+  
+  // Light mode: clean subtle border
+  :root[data-theme="light"] & {
+    border-bottom: 1px solid $border-default;
+    background: rgba(255, 255, 255, 0.9);
+    
+    &.scrolled {
+      background: rgba(255, 255, 255, 0.98);
+    }
+  }
+  
+  // Halloween mode: Spooky purple-orange border
+  :root[data-theme="halloween"] & {
+    border-bottom: 1px solid rgba(255, 140, 0, 0.4);
+    
+    &.scrolled {
+      background: rgba($bg-primary, 0.95);
+      border-bottom-color: rgba(139, 0, 255, 0.5);
+    }
+  }
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem $spacing-lg;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  
+  @include respond-to('md') {
+    padding: 1.25rem $spacing-xl;
+  }
+  
+}
+
+.nav-logo {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0.25rem 0.5rem;
+  transition: all $transition-base;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: 'Brush Script MT', 'Segoe Script', 'Lucida Handwriting', cursive;
+  letter-spacing: 0.02em;
+  
+  .signature-first {
+    font-size: 1.5rem;
+    font-weight: 400;
+    background: linear-gradient(135deg, $neon-cyan, $neon-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all $transition-base;
+    
+    // Dark mode: neon glow
+    :root[data-theme="dark"] & {
+      background: linear-gradient(135deg, $neon-cyan, $neon-blue);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba($neon-cyan, 0.5));
+    }
+    
+    // Light mode: Sunset Natural gradient
+    :root[data-theme="light"] & {
+      background: linear-gradient(135deg, #E89B7A, #8FB4C8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    // Halloween mode: orange to purple
+    :root[data-theme="halloween"] & {
+      background: linear-gradient(135deg, #FF8C00, #8B00FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px rgba(255, 140, 0, 0.5));
+    }
+  }
+  
+  .signature-last {
+    font-size: 1.5rem;
+    font-weight: 400;
+    background: linear-gradient(135deg, $neon-blue, $neon-magenta);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all $transition-base;
+    
+    // Dark mode: neon glow
+    :root[data-theme="dark"] & {
+      background: linear-gradient(135deg, $neon-blue, $neon-magenta);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba($neon-blue, 0.5));
+    }
+    
+    // Light mode: Sunset Natural gradient
+    :root[data-theme="light"] & {
+      background: linear-gradient(135deg, #A8B89D, #3A3028);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    // Halloween mode: purple to toxic green
+    :root[data-theme="halloween"] & {
+      background: linear-gradient(135deg, #8B00FF, #39FF14);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px rgba(139, 0, 255, 0.5));
+    }
+  }
+  
+  &:hover {
+    transform: translateY(-2px);
+    
+    .signature-first {
+      :root[data-theme="dark"] & {
+        filter: drop-shadow(0 0 15px rgba($neon-cyan, 0.8));
+      }
+      
+      :root[data-theme="halloween"] & {
+        filter: drop-shadow(0 0 18px rgba(255, 140, 0, 0.8));
+      }
+    }
+    
+    .signature-last {
+      :root[data-theme="dark"] & {
+        filter: drop-shadow(0 0 15px rgba($neon-magenta, 0.8));
+      }
+      
+      :root[data-theme="halloween"] & {
+        filter: drop-shadow(0 0 18px rgba(57, 255, 20, 0.8));
+      }
+    }
+  }
+}
+
+.nav-links {
+  display: none;
+  gap: $spacing-xl;
+  list-style: none;
+  flex: 1;
+  justify-content: center;
+  
+  @include respond-to('md') {
+    display: flex;
+  }
+  
+  li {
+    position: relative;
+  }
+}
+
+.nav-link {
+  position: relative;
+  color: $text-primary;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all $transition-fast;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba($neon-cyan, 0.05);
+    border-radius: $radius-md;
+    opacity: 0;
+    transition: opacity $transition-fast;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, $neon-cyan, $neon-blue);
+    transition: width $transition-base;
+  }
+  
+  &:hover {
+    color: $neon-cyan;
+    
+    &::before {
+      opacity: 1;
+    }
+    
+    &::after {
+      width: 100%;
+    }
+    
+    // Dark mode: text glow on hover
+    :root[data-theme="dark"] & {
+      text-shadow: 0 0 10px rgba($neon-cyan, 0.6);
+      
+      &::after {
+        box-shadow: 0 0 10px $neon-cyan, 0 0 20px $neon-blue;
+      }
+    }
+  }
+  
+  &.active {
+    color: $neon-blue;
+    
+    &::after {
+      width: 100%;
+      background: linear-gradient(90deg, $neon-blue, $neon-magenta);
+    }
+    
+    // Dark mode: text glow when active
+    :root[data-theme="dark"] & {
+      text-shadow: 0 0 10px rgba($neon-blue, 0.6);
+      
+      &::after {
+        box-shadow: 0 0 10px $neon-blue, 0 0 20px $neon-magenta;
+      }
+    }
+  }
+}
+
+.nav-social-links {
+  display: none;
+  gap: $spacing-md;
+  align-items: center;
+  
+  @include respond-to('md') {
+    display: flex;
+  }
+  
+  a, .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: $text-secondary;
+    font-size: 1.25rem;
+    transition: all $transition-fast;
+    border-radius: $radius-md;
+    cursor: pointer;
+    
+    // Dark mode: neon style buttons
+    :root[data-theme="dark"] & {
+      background: rgba($neon-cyan, 0.05);
+      border: 1px solid rgba($neon-cyan, 0.2);
+      
+      &:hover {
+        color: $neon-cyan;
+        background: rgba($neon-cyan, 0.1);
+        border-color: rgba($neon-cyan, 0.5);
+        box-shadow: 0 0 20px rgba($neon-cyan, 0.4), inset 0 0 10px rgba($neon-cyan, 0.2);
+        transform: translateY(-2px);
+      }
+      
+      svg {
+        filter: drop-shadow(0 0 5px currentColor);
+      }
+    }
+    
+    // Light mode: Sunset Natural minimal buttons
+    :root[data-theme="light"] & {
+      background: rgba(232, 155, 122, 0.1);
+      border: 1px solid rgba(232, 155, 122, 0.2);
+      
+      &:hover {
+        color: #E89B7A;
+        background: rgba(232, 155, 122, 0.2);
+        border-color: rgba(232, 155, 122, 0.4);
+        box-shadow: $shadow-sm;
+        transform: translateY(-2px);
+      }
+    }
+    
+    // Halloween mode: Spooky glowing buttons
+    :root[data-theme="halloween"] & {
+      background: rgba(255, 140, 0, 0.1);
+      border: 1px solid rgba(255, 140, 0, 0.3);
+      
+      &:hover {
+        color: #FF8C00;
+        background: rgba(255, 140, 0, 0.2);
+        border-color: rgba(255, 140, 0, 0.6);
+        box-shadow: 0 0 20px rgba(255, 140, 0, 0.5), inset 0 0 10px rgba(255, 140, 0, 0.2);
+        transform: translateY(-2px);
+      }
+      
+      svg {
+        filter: drop-shadow(0 0 5px currentColor);
+      }
+    }
+  }
+}
+
+.mobile-menu-button {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  padding: 0.6rem;
+  cursor: pointer;
+  border-radius: $radius-md;
+  transition: all $transition-fast;
+  
+  @include respond-to('md') {
+    display: none;
+  }
+  
+  span {
+    width: 25px;
+    height: 3px;
+    transition: all $transition-base;
+    border-radius: 2px;
+  }
+  
+  // Dark mode: neon style
+  :root[data-theme="dark"] & {
+    border: 2px solid rgba($neon-cyan, 0.3);
+    
+    &:hover {
+      border-color: rgba($neon-cyan, 0.6);
+      background: rgba($neon-cyan, 0.1);
+      box-shadow: 0 0 15px rgba($neon-cyan, 0.3);
+    }
+    
+    span {
+      background: $neon-cyan;
+      box-shadow: 0 0 10px $neon-cyan;
+    }
+    
+    &.open {
+      border-color: rgba($neon-magenta, 0.6);
+      background: rgba($neon-magenta, 0.1);
+      
+      span {
+        background: $neon-magenta;
+        box-shadow: 0 0 10px $neon-magenta;
+      }
+    }
+  }
+  
+  // Light mode: Sunset Natural simple style
+  :root[data-theme="light"] & {
+    border: 2px solid rgba(232, 155, 122, 0.3);
+    
+    &:hover {
+      border-color: rgba(232, 155, 122, 0.5);
+      background: rgba(232, 155, 122, 0.1);
+    }
+    
+    span {
+      background: #E89B7A;
+    }
+    
+    &.open {
+      border-color: rgba(168, 184, 157, 0.5);
+      background: rgba(168, 184, 157, 0.1);
+      
+      span {
+        background: #A8B89D;
+      }
+    }
+  }
+  
+  // Halloween mode: Spooky glowing menu button
+  :root[data-theme="halloween"] & {
+    border: 2px solid rgba(255, 140, 0, 0.4);
+    
+    &:hover {
+      border-color: rgba(255, 140, 0, 0.7);
+      background: rgba(255, 140, 0, 0.15);
+      box-shadow: 0 0 15px rgba(255, 140, 0, 0.4);
+    }
+    
+    span {
+      background: #FF8C00;
+      box-shadow: 0 0 8px #FF8C00;
+    }
+    
+    &.open {
+      border-color: rgba(139, 0, 255, 0.7);
+      background: rgba(139, 0, 255, 0.15);
+      
+      span {
+        background: #8B00FF;
+        box-shadow: 0 0 10px #8B00FF;
+      }
+    }
+  }
+  
+  &.open {
+    span:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+    
+    span:nth-child(2) {
+      opacity: 0;
+    }
+    
+    span:nth-child(3) {
+      transform: rotate(-45deg) translate(8px, -8px);
+    }
+  }
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba($bg-primary, 0.98);
+  backdrop-filter: blur(20px);
+  transform: translateX(-100%);
+  transition: transform $transition-base;
+  z-index: $z-modal;
+  padding: $spacing-xl;
+  border-top: 2px solid rgba($neon-cyan, 0.3);
+  box-shadow: 0 -4px 30px rgba($neon-cyan, 0.2);
+  
+  &.open {
+    transform: translateX(0);
+  }
+  
+  .mobile-nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+    margin-bottom: $spacing-xl;
+    
+    li {
+      button,
+      a {
+        display: block;
+        width: 100%;
+        font-size: 1.5rem;
+        font-weight: 700;
+        font-family: $font-heading;
+        color: $text-primary;
+        transition: all $transition-fast;
+        padding: 1rem;
+        border-radius: $radius-md;
+        background: rgba($neon-cyan, 0.05);
+        border: 1px solid rgba($neon-cyan, 0.2);
+        text-align: left;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        
+        &:hover {
+          color: $neon-cyan;
+          background: rgba($neon-cyan, 0.15);
+          border-color: rgba($neon-cyan, 0.5);
+          box-shadow: 0 0 20px rgba($neon-cyan, 0.3), inset 0 0 10px rgba($neon-cyan, 0.1);
+          text-shadow: 0 0 10px rgba($neon-cyan, 0.6);
+          transform: translateX(10px);
+        }
+      }
+    }
+  }
+  
+  .mobile-social-links {
+    display: flex;
+    gap: $spacing-lg;
+    justify-content: center;
+    margin-top: $spacing-xl;
+    padding-top: $spacing-xl;
+    border-top: 1px solid rgba($neon-cyan, 0.2);
+    
+    a, .theme-toggle-mobile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      color: $text-secondary;
+      font-size: 2rem;
+      transition: all $transition-fast;
+      border-radius: $radius-md;
+      background: rgba($neon-cyan, 0.05);
+      border: 2px solid rgba($neon-cyan, 0.2);
+      cursor: pointer;
+      
+      &:hover {
+        color: $neon-cyan;
+        background: rgba($neon-cyan, 0.15);
+        border-color: rgba($neon-cyan, 0.5);
+        box-shadow: 0 0 30px rgba($neon-cyan, 0.5);
+        transform: scale(1.1);
+        
+        svg {
+          filter: drop-shadow(0 0 10px currentColor);
+        }
+      }
+    }
+  }
+}

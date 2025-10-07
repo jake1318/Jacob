@@ -1,0 +1,218 @@
+// CSS Custom Properties for Theme Support
+:root[data-theme="dark"] {
+  // Base Dark Colors
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #0f1419;
+  --bg-tertiary: #141922;
+  --bg-elevated: #1a1f2e;
+  
+  --bg-primary-rgb: 10, 14, 26;
+  --bg-secondary-rgb: 15, 20, 25;
+  --bg-elevated-rgb: 26, 31, 46;
+  
+  // Neon Colors (Signature)
+  --neon-blue: #00d9ff;
+  --neon-blue-dark: #0099cc;
+  --neon-green: #00ff88;
+  --neon-green-dark: #00cc6a;
+  --neon-magenta: #ff00ff;
+  --neon-magenta-dark: #cc00cc;
+  --neon-cyan: #00ffff;
+  --neon-purple: #b200ff;
+  
+  --neon-blue-rgb: 0, 217, 255;
+  --neon-cyan-rgb: 0, 255, 255;
+  --neon-magenta-rgb: 255, 0, 255;
+  --neon-green-rgb: 0, 255, 136;
+  
+  // Text Colors
+  --text-primary: #e8edf4;
+  --text-secondary: #9ba3b4;
+  --text-muted: #6b7280;
+  
+  // Border Colors
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-glow: rgba(0, 217, 255, 0.3);
+  
+  // Glass Effect
+  --glass-bg: rgba(26, 31, 46, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  
+  // Shadows
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="light"] {
+  // Sunset Natural Palette - Warm Beige Backgrounds
+  --bg-primary: #F5E6D3;
+  --bg-secondary: #EDD9C4;
+  --bg-tertiary: #E5CCB5;
+  --bg-elevated: #FFFBF7;
+  
+  --bg-primary-rgb: 245, 230, 211;
+  --bg-secondary-rgb: 237, 217, 196;
+  --bg-elevated-rgb: 255, 251, 247;
+  
+  // Sunset Natural Accent Colors - Coral, Sage, Sky Blue
+  --neon-blue: #8FB4C8;
+  --neon-blue-dark: #7AA3B8;
+  --neon-green: #A8B89D;
+  --neon-green-dark: #95A587;
+  --neon-magenta: #E89B7A;
+  --neon-magenta-dark: #D88A69;
+  --neon-cyan: #E89B7A;
+  --neon-purple: #D88A69;
+  
+  --neon-blue-rgb: 143, 180, 200;
+  --neon-cyan-rgb: 232, 155, 122;
+  --neon-magenta-rgb: 232, 155, 122;
+  --neon-green-rgb: 168, 184, 157;
+  
+  // Text Colors - Warm Browns & Rich Charcoal
+  --text-primary: #3A3028;
+  --text-secondary: #6B5D52;
+  --text-muted: #9A8B7D;
+  
+  // Border Colors - Warm Subtle
+  --border-default: rgba(58, 48, 40, 0.15);
+  --border-glow: rgba(232, 155, 122, 0.3);
+  
+  // Glass Effect - Warm Tinted Glass
+  --glass-bg: rgba(255, 251, 247, 0.75);
+  --glass-border: rgba(58, 48, 40, 0.1);
+  
+  // Shadows - Warm Soft Shadows
+  --shadow-sm: 0 1px 3px rgba(58, 48, 40, 0.08);
+  --shadow-md: 0 2px 10px rgba(58, 48, 40, 0.1);
+  --shadow-lg: 0 8px 24px rgba(58, 48, 40, 0.15);
+}
+
+:root[data-theme="halloween"] {
+  // Halloween Palette - Haunted Darkness
+  --bg-primary: #0d0415;
+  --bg-secondary: #1a0b2e;
+  --bg-tertiary: #2d1654;
+  --bg-elevated: #0a0312;
+  
+  --bg-primary-rgb: 13, 4, 21;
+  --bg-secondary-rgb: 26, 11, 46;
+  --bg-elevated-rgb: 10, 3, 18;
+  
+  // Halloween Accent Colors - Pumpkin Orange, Toxic Green, Blood Purple
+  --neon-blue: #9D4EDD;
+  --neon-blue-dark: #7B2CBF;
+  --neon-green: #39FF14;
+  --neon-green-dark: #2DD60F;
+  --neon-magenta: #FF6B35;
+  --neon-magenta-dark: #D32F2F;
+  --neon-cyan: #FF8C00;
+  --neon-purple: #8B00FF;
+  
+  --neon-blue-rgb: 157, 78, 221;
+  --neon-cyan-rgb: 255, 140, 0;
+  --neon-magenta-rgb: 255, 107, 53;
+  --neon-green-rgb: 57, 255, 20;
+  
+  // Special Halloween Colors
+  --blood-red: #8B0000;
+  --bone-white: #E8DCC4;
+  --moonlight: rgba(200, 220, 255, 0.15);
+  --fog: rgba(150, 130, 180, 0.08);
+  --ember: rgba(255, 140, 0, 0.15);
+  
+  // Text Colors - Ghostly with eerie glow
+  --text-primary: #E8DCC4;
+  --text-secondary: #B8A4D4;
+  --text-muted: #8A7A9D;
+  
+  // Border Colors - Haunted Glows
+  --border-default: rgba(157, 78, 221, 0.25);
+  --border-glow: rgba(255, 140, 0, 0.5);
+  
+  // Glass Effect - Haunted Mist Glass
+  --glass-bg: rgba(26, 11, 46, 0.6);
+  --glass-border: rgba(157, 78, 221, 0.4);
+  
+  // Shadows - Deep Eerie Shadows with Purple/Orange Tint
+  --shadow-sm: 0 3px 12px rgba(139, 0, 255, 0.4);
+  --shadow-md: 0 6px 24px rgba(139, 0, 255, 0.5);
+  --shadow-lg: 0 12px 48px rgba(139, 0, 255, 0.6), 0 0 60px rgba(255, 140, 0, 0.2);
+}
+
+// SCSS Variables using CSS Custom Properties
+$bg-primary: var(--bg-primary);
+$bg-secondary: var(--bg-secondary);
+$bg-tertiary: var(--bg-tertiary);
+$bg-elevated: var(--bg-elevated);
+
+$neon-blue: var(--neon-blue);
+$neon-blue-dark: var(--neon-blue-dark);
+$neon-green: var(--neon-green);
+$neon-green-dark: var(--neon-green-dark);
+$neon-magenta: var(--neon-magenta);
+$neon-magenta-dark: var(--neon-magenta-dark);
+$neon-cyan: var(--neon-cyan);
+$neon-purple: var(--neon-purple);
+
+$text-primary: var(--text-primary);
+$text-secondary: var(--text-secondary);
+$text-muted: var(--text-muted);
+$text-accent: $neon-cyan;
+
+$border-default: var(--border-default);
+$border-glow: var(--border-glow);
+
+$glass-bg: var(--glass-bg);
+$glass-border: var(--glass-border);
+
+// Shadows using CSS custom properties
+$shadow-sm: var(--shadow-sm);
+$shadow-md: var(--shadow-md);
+$shadow-lg: var(--shadow-lg);
+
+// Glow effects - using native CSS custom properties
+$glow-blue: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+$glow-green: 0 0 20px var(--neon-green), 0 0 40px var(--neon-green);
+$glow-magenta: 0 0 20px var(--neon-magenta), 0 0 40px var(--neon-magenta);
+$glow-cyan: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan);
+
+// Typography (theme-independent)
+$font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-heading: 'Orbitron', 'Rajdhani', 'Space Grotesk', sans-serif;
+$font-mono: 'Fira Code', 'JetBrains Mono', 'Courier New', monospace;
+
+// Spacing (theme-independent)
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+$spacing-2xl: 4rem;
+
+// Border Radius (theme-independent)
+$radius-sm: 0.5rem;
+$radius-md: 0.75rem;
+$radius-lg: 1rem;
+$radius-xl: 1.5rem;
+
+// Breakpoints (theme-independent)
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+
+// Transitions (theme-independent)
+$transition-fast: 0.15s ease;
+$transition-base: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// Z-Index Layers (theme-independent)
+$z-base: 1;
+$z-dropdown: 100;
+$z-sticky: 200;
+$z-fixed: 300;
+$z-modal: 400;
+$z-popover: 500;
+$z-tooltip: 600;

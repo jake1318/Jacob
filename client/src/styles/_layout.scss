@@ -1,0 +1,169 @@
+@import './variables';
+@import './mixins';
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+  
+  @include respond-to('lg') {
+    padding: 0 $spacing-xl;
+  }
+}
+
+.section {
+  padding: $spacing-2xl 0;
+  position: relative;
+  
+  @include respond-to('lg') {
+    padding: 6rem 0;
+  }
+  
+  // Section divider with neon line
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 600px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      $neon-blue,
+      $neon-magenta,
+      transparent
+    );
+    box-shadow: $glow-blue;
+  }
+}
+
+// Halloween theme atmospheric effects
+:root[data-theme="halloween"] {
+  .section {
+    @include fog-overlay;
+    
+    &:not(:last-child)::after {
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--neon-purple),
+        var(--neon-cyan),
+        var(--neon-green),
+        transparent
+      );
+      box-shadow: 0 0 20px var(--neon-purple), 0 0 40px var(--neon-cyan);
+      @include spooky-flicker;
+    }
+  }
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+  
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-family: $font-heading;
+    font-weight: 700;
+    margin-bottom: $spacing-sm;
+    position: relative;
+    display: inline-block;
+    
+    @include neon-text($neon-cyan);
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, $neon-blue, transparent);
+      box-shadow: $glow-blue;
+    }
+  }
+}
+
+// Halloween theme section titles with eerie effects
+:root[data-theme="halloween"] {
+  .section-header .section-title {
+    text-shadow: 0 0 8px rgba(255, 140, 0, 0.6),
+                 0 0 15px rgba(157, 78, 221, 0.4),
+                 0 2px 4px rgba(0, 0, 0, 0.8);
+    
+    &::after {
+      background: linear-gradient(90deg, 
+        transparent, 
+        var(--neon-cyan), 
+        var(--neon-purple),
+        var(--neon-green),
+        transparent
+      );
+      box-shadow: 0 0 15px var(--neon-cyan), 
+                  0 0 30px var(--neon-purple);
+      @include spooky-flicker;
+    }
+  }
+  
+  .section-subtitle {
+    color: $text-secondary;
+    font-size: 1.125rem;
+    max-width: 600px;
+    margin: 0 auto;
+    margin-top: $spacing-md;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: $spacing-lg;
+  
+  &.grid-2 {
+    grid-template-columns: 1fr;
+    
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  &.grid-3 {
+    grid-template-columns: 1fr;
+    
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include respond-to('lg') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  &.grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    
+    @include respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    @include respond-to('lg') {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

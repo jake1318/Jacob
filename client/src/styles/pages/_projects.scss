@@ -1,0 +1,225 @@
+@import '../variables';
+@import '../mixins';
+
+.projects-section {
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+    
+    @include respond-to('lg') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+.project-card {
+  @include glass-effect(15px, 0.6);
+  border-radius: $radius-lg;
+  overflow: hidden;
+  position: relative;
+  transition: all $transition-base;
+  display: flex;
+  flex-direction: column;
+  
+  // Dark mode: neon border
+  :root[data-theme="dark"] & {
+    border: 1px solid rgba($neon-blue, 0.2);
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, $neon-blue, $neon-magenta, $neon-green);
+      opacity: 0.7;
+    }
+  }
+  
+  // Light mode: Sunset Natural border
+  :root[data-theme="light"] & {
+    border: 1px solid rgba(232, 155, 122, 0.2);
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #E89B7A, #8FB4C8, #A8B89D);
+      opacity: 0.5;
+    }
+  }
+  
+  // Halloween mode: Spooky purple-orange border
+  :root[data-theme="halloween"] & {
+    border: 1px solid rgba(255, 140, 0, 0.3);
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #FF8C00, #8B00FF, #39FF14);
+      opacity: 0.7;
+    }
+  }
+  
+  &:hover {
+    transform: translateY(-8px);
+    
+    // Dark mode: neon glow effect
+    :root[data-theme="dark"] & {
+      border-color: rgba($neon-cyan, 0.4);
+      @include neon-glow(var(--neon-blue-rgb), 1);
+    }
+    
+    // Light mode: Sunset Natural shadow
+    :root[data-theme="light"] & {
+      border-color: rgba(232, 155, 122, 0.35);
+      box-shadow: 0 10px 30px rgba(58, 48, 40, 0.15);
+    }
+    
+    // Halloween mode: Spooky glow effect
+    :root[data-theme="halloween"] & {
+      border-color: rgba(255, 140, 0, 0.5);
+      box-shadow: 0 0 30px rgba(255, 140, 0, 0.4), 0 0 50px rgba(139, 0, 255, 0.3);
+    }
+  }
+  
+  .project-image {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background: $bg-secondary;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform $transition-slow;
+    }
+    
+    &:hover img {
+      transform: scale(1.1);
+    }
+    
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba($bg-primary, 0.8) 100%
+      );
+    }
+  }
+  
+  .project-content {
+    padding: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    
+    .project-header {
+      margin-bottom: $spacing-md;
+      
+      .project-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: $text-primary;
+        transition: color $transition-fast;
+        
+        &:hover {
+          color: $neon-cyan;
+          
+          // Dark mode: neon glow
+          :root[data-theme="dark"] & {
+            @include neon-text($neon-cyan);
+          }
+        }
+      }
+      
+      .project-subtitle {
+        color: $text-secondary;
+        font-size: 0.95rem;
+      }
+    }
+    
+    .project-description {
+      color: $text-secondary;
+      line-height: 1.7;
+      margin-bottom: $spacing-md;
+    }
+    
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: $spacing-md;
+    }
+    
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $spacing-sm;
+      margin-top: auto;
+      padding-top: $spacing-md;
+    }
+  }
+}
+
+.project-featured {
+  @include glass-effect(15px, 0.7);
+  padding: $spacing-xl;
+  border-radius: $radius-lg;
+  border: 2px solid rgba($neon-cyan, 0.3);
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    @include animated-gradient(
+      $neon-blue,
+      $neon-magenta,
+      $neon-green,
+      $neon-cyan
+    );
+  }
+  
+  @include respond-to('lg') {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: $spacing-xl;
+    align-items: center;
+  }
+  
+  .featured-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba($neon-cyan, 0.1);
+    border: 1px solid rgba($neon-cyan, 0.3);
+    border-radius: $radius-xl;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $neon-cyan;
+    margin-bottom: $spacing-md;
+    @include pulse-glow($neon-cyan);
+  }
+}

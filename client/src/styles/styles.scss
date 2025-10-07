@@ -1,0 +1,19 @@
+// Main SCSS Entry Point
+// Dark Futuristic Portfolio Theme with Neon Accents
+
+// Import order matters!
+@import './variables';
+@import './mixins';
+@import './base';
+@import './typography';
+@import './layout';
+@import './components';
+
+// Page-specific styles
+@import './pages/navigation';
+@import './pages/hero';
+@import './pages/about';
+@import './pages/projects';
+@import './pages/skills';
+@import './pages/contact';
+@import './pages/footer';
